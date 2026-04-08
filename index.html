@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación Saber 11° - Matemáticas | IED Los Rosales</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root {
+--primary: #1a4770;
+--primary-light: #2c6ba3;
+--secondary: #2e7d32;
+--secondary-light: #4caf50;
+--accent: #f9a825;
+--accent-dark: #f57c00;
+--background: #f8f9fa;
+--surface: #ffffff;
+--text: #212529;
+--text-light: #6c757d;
+--error: #dc3545;
+--success: #28a745;
+--warning: #ffc107;
+--border-radius: 8px;
+--shadow: 0 4px 12px rgba(0,0,0,0.1);
+--transition: all 0.3s ease;
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+line-height: 1.6;
+color: var(--text);
+background: var(--background);
+background-image:
+radial-gradient(circle at 10% 20%, rgba(26, 71, 112, 0.05) 0%, transparent 20%),
+radial-gradient(circle at 90% 80%, rgba(46, 125, 50, 0.05) 0%, transparent 20%);
+}
+.magazine-container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 20px;
+background: var(--surface);
+box-shadow: var(--shadow);
+border-radius: var(--border-radius);
+margin-top: 20px;
+margin-bottom: 20px;
+}
+header {
+background: linear-gradient(135deg, var(--primary), var(--primary-light));
+color: white;
+padding: 2rem;
+border-radius: var(--border-radius) var(--border-radius) 0 0;
+position: relative;
+overflow: hidden;
+}
+header::before {
+content: "";
+position: absolute;
+top: -50%;
+right: -50%;
+width: 200%;
+height: 200%;
+background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+border-radius: 50%;
+}
+.header-content {
+position: relative;
+z-index: 2;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 1rem;
+}
+.logo-section {
+display: flex;
+align-items: center;
+gap: 1rem;
+}
+.logo {
+width: 70px;
+height: 70px;
+background: white;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: bold;
+color: var(--primary);
+font-size: 1.5rem;
+box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.institution-info h1 {
+font-size: 1.8rem;
+margin-bottom: 0.25rem;
+}
+.institution-info p {
+opacity: 0.9;
+font-size: 0.95rem;
+}
+.test-info {
+background: rgba(255,255,255,0.15);
+padding: 0.75rem 1.5rem;
+border-radius: 50px;
+font-weight: 500;
+}
+.nav-tabs {
+display: flex;
+background: var(--primary);
+padding: 0.5rem;
+border-radius: 0 0 var(--border-radius) var(--border-radius);
+margin-bottom: 2rem;
+flex-wrap: wrap;
+}
+.nav-tab {
+padding: 0.75rem 1.5rem;
+color: white;
+text-decoration: none;
+border-radius: var(--border-radius);
+margin: 0.25rem;
+transition: var(--transition);
+font-weight: 500;
+cursor: pointer;
+}
+.nav-tab:hover, .nav-tab.active {
+background: var(--accent);
+color: var(--primary);
+}
+section {
+padding: 2rem;
+margin-bottom: 2rem;
+border-radius: var(--border-radius);
+background: var(--surface);
+box-shadow: var(--shadow);
+display: none;
+}
+section.active {
+display: block;
+animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.section-title {
+color: var(--primary);
+border-bottom: 3px solid var(--accent);
+padding-bottom: 0.75rem;
+margin-bottom: 1.5rem;
+display: flex;
+align-items: center;
+gap: 0.75rem;
+}
+.section-title::before {
+content: "";
+display: inline-block;
+width: 8px;
+height: 24px;
+background: var(--secondary);
+border-radius: 4px;
+}
+.competencies-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 1.5rem;
+margin: 1.5rem 0;
+}
+.competency-card {
+background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+border-left: 4px solid var(--secondary);
+padding: 1.25rem;
+border-radius: 0 var(--border-radius) var(--border-radius) 0;
+transition: var(--transition);
+}
+.competency-card:hover {
+transform: translateY(-3px);
+box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+.competency-card h4 {
+color: var(--primary);
+margin-bottom: 0.5rem;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+.competency-card .percentage {
+display: inline-block;
+background: var(--accent);
+color: var(--primary);
+padding: 0.25rem 0.75rem;
+border-radius: 20px;
+font-weight: bold;
+margin-top: 0.5rem;
+}
+.question-container {
+background: white;
+border-radius: var(--border-radius);
+padding: 1.5rem;
+margin-bottom: 1.5rem;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+border: 1px solid #e0e0e0;
+transition: var(--transition);
+}
+.question-container:hover {
+border-color: var(--primary-light);
+box-shadow: 0 4px 12px rgba(26, 71, 112, 0.15);
+}
+.question-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 1rem;
+padding-bottom: 0.75rem;
+border-bottom: 1px dashed #ddd;
+}
+.question-number {
+background: var(--primary);
+color: white;
+width: 32px;
+height: 32px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: bold;
+font-size: 0.9rem;
+}
+.question-context {
+background: var(--secondary-light);
+color: white;
+padding: 0.25rem 0.75rem;
+border-radius: 20px;
+font-size: 0.85rem;
+font-weight: 500;
+}
+.question-text {
+margin: 1rem 0;
+font-size: 1.05rem;
+line-height: 1.7;
+}
+.options-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 0.75rem;
+margin: 1.5rem 0;
+}
+.option {
+display: flex;
+align-items: flex-start;
+padding: 0.875rem 1.25rem;
+background: #f8f9fa;
+border: 2px solid #e0e0e0;
+border-radius: var(--border-radius);
+cursor: pointer;
+transition: var(--transition);
+position: relative;
+}
+.option:hover {
+border-color: var(--primary-light);
+background: #f1f5f9;
+}
+.option.selected {
+border-color: var(--secondary);
+background: rgba(46, 125, 50, 0.08);
+}
+.option.correct {
+border-color: var(--success);
+background: rgba(40, 167, 69, 0.1);
+}
+.option.correct::after {
+content: "✓";
+position: absolute;
+right: 1rem;
+color: var(--success);
+font-weight: bold;
+font-size: 1.2rem;
+}
+.option.incorrect {
+border-color: var(--error);
+background: rgba(220, 53, 69, 0.1);
+}
+.option.incorrect::after {
+content: "✗";
+position: absolute;
+right: 1rem;
+color: var(--error);
+font-weight: bold;
+font-size: 1.2rem;
+}
+.option-letter {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 28px;
+height: 28px;
+background: var(--primary);
+color: white;
+border-radius: 50%;
+margin-right: 0.75rem;
+font-weight: bold;
+flex-shrink: 0;
+margin-top: 2px;
+}
+.option-text {
+flex: 1;
+}
+.feedback {
+margin-top: 1.5rem;
+padding: 1.25rem;
+border-radius: var(--border-radius);
+display: none;
+}
+.feedback.show {
+display: block;
+animation: fadeIn 0.3s ease;
+}
+.feedback.correct {
+background: rgba(40, 167, 69, 0.1);
+border-left: 4px solid var(--success);
+color: #155724;
+}
+.feedback.incorrect {
+background: rgba(220, 53, 69, 0.1);
+border-left: 4px solid var(--error);
+color: #721c24;
+}
+.feedback h4 {
+display: flex;
+align-items: center;
+gap: 0.5rem;
+margin-bottom: 0.5rem;
+}
+.action-buttons {
+display: flex;
+gap: 1rem;
+margin-top: 1.5rem;
+justify-content: center;
+}
+.btn {
+padding: 0.75rem 1.75rem;
+border: none;
+border-radius: 50px;
+font-weight: 600;
+cursor: pointer;
+transition: var(--transition);
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+font-size: 1rem;
+}
+.btn-primary {
+background: var(--primary);
+color: white;
+}
+.btn-primary:hover {
+background: var(--primary-light);
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(26, 71, 112, 0.3);
+}
+.btn-secondary {
+background: var(--secondary);
+color: white;
+}
+.btn-secondary:hover {
+background: var(--secondary-light);
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+}
+.btn-outline {
+background: transparent;
+border: 2px solid var(--primary);
+color: var(--primary);
+}
+.btn-outline:hover {
+background: var(--primary);
+color: white;
+}
+.btn:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+transform: none;
+}
+.results-summary {
+text-align: center;
+padding: 2rem;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: white;
+border-radius: var(--border-radius);
+margin: 2rem 0;
+}
+.score-display {
+font-size: 4rem;
+font-weight: bold;
+margin: 1rem 0;
+text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.performance-level {
+display: inline-block;
+background: var(--accent);
+color: var(--primary);
+padding: 0.5rem 2rem;
+border-radius: 50px;
+font-weight: bold;
+font-size: 1.25rem;
+margin: 1rem 0;
+}
+.competency-results {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 1.5rem;
+margin: 2rem 0;
+}
+.competency-result {
+text-align: center;
+padding: 1.5rem;
+background: white;
+border-radius: var(--border-radius);
+box-shadow: var(--shadow);
+}
+.competency-result .score {
+font-size: 2.5rem;
+font-weight: bold;
+color: var(--primary);
+margin: 0.5rem 0;
+}
+.progress-container {
+margin: 1.5rem 0;
+}
+.progress-label {
+display: flex;
+justify-content: space-between;
+margin-bottom: 0.5rem;
+font-weight: 500;
+}
+.progress-bar {
+height: 12px;
+background: #e9ecef;
+border-radius: 6px;
+overflow: hidden;
+}
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(--secondary), var(--secondary-light));
+border-radius: 6px;
+transition: width 0.5s ease;
+}
+.chart-container {
+height: 300px;
+margin: 2rem 0;
+position: relative;
+}
+.data-table {
+width: 100%;
+border-collapse: collapse;
+margin: 1.5rem 0;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+border-radius: var(--border-radius);
+overflow: hidden;
+}
+.data-table th {
+background: var(--primary);
+color: white;
+padding: 1rem;
+text-align: left;
+font-weight: 600;
+}
+.data-table td {
+padding: 0.875rem 1rem;
+border-bottom: 1px solid #eee;
+}
+.data-table tr:nth-child(even) {
+background: #f8f9fa;
+}
+.data-table tr:hover {
+background: #f1f5f9;
+}
+footer {
+background: var(--primary);
+color: white;
+padding: 2rem;
+border-radius: 0 0 var(--border-radius) var(--border-radius);
+margin-top: 2rem;
+text-align: center;
+}
+.footer-content {
+max-width: 800px;
+margin: 0 auto;
+}
+.footer-logo {
+font-size: 1.5rem;
+font-weight: bold;
+margin-bottom: 1rem;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.5rem;
+}
+.copyright {
+opacity: 0.8;
+font-size: 0.9rem;
+margin-top: 1.5rem;
+padding-top: 1.5rem;
+border-top: 1px solid rgba(255,255,255,0.2);
+}
+@media (max-width: 768px) {
+.header-content {
+flex-direction: column;
+text-align: center;
+}
+.nav-tabs {
+justify-content: center;
+}
+.question-header {
+flex-direction: column;
+align-items: flex-start;
+gap: 0.75rem;
+}
+.action-buttons {
+flex-direction: column;
+}
+.btn {
+width: 100%;
+justify-content: center;
+}
+.score-display {
+font-size: 3rem;
+}
+}
+@keyframes slideIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.magazine-container {
+animation: slideIn 0.5s ease-out;
+}
+.context-badge {
+display: inline-block;
+padding: 0.25rem 0.75rem;
+border-radius: 20px;
+font-size: 0.8rem;
+font-weight: 500;
+margin: 0.25rem;
+}
+.context-local {
+background: rgba(46, 125, 50, 0.15);
+color: var(--secondary);
+border: 1px solid var(--secondary-light);
+}
+.context-national {
+background: rgba(26, 71, 112, 0.15);
+color: var(--primary);
+border: 1px solid var(--primary-light);
+}
+.context-global {
+background: rgba(249, 168, 37, 0.15);
+color: var(--accent-dark);
+border: 1px solid var(--accent);
+}
+.priority-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 1rem;
+margin: 1.5rem 0;
+}
+.priority-item {
+background: #f8f9fa;
+padding: 1rem;
+border-radius: var(--border-radius);
+border-left: 3px solid var(--accent);
+}
+.priority-high {
+border-left-color: var(--error);
+}
+.priority-medium {
+border-left-color: var(--warning);
+}
+.priority-low {
+border-left-color: var(--success);
+}
+.priority-title {
+font-weight: 600;
+margin-bottom: 0.25rem;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+.priority-percent {
+font-size: 0.85rem;
+color: var(--text-light);
+}
+.info-box {
+margin-top: 2rem;
+padding: 1.5rem;
+background: #e8f4fd;
+border-radius: var(--border-radius);
+border-left: 4px solid var(--primary-light);
+}
+.student-form {
+background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+padding: 2rem;
+border-radius: var(--border-radius);
+margin-bottom: 2rem;
+border: 2px solid var(--primary-light);
+}
+.form-group {
+margin-bottom: 1.5rem;
+}
+.form-group label {
+display: block;
+margin-bottom: 0.5rem;
+font-weight: 600;
+color: var(--text);
+}
+.form-group input,
+.form-group select {
+width: 100%;
+padding: 0.75rem 1rem;
+border: 2px solid #e0e0e0;
+border-radius: var(--border-radius);
+font-size: 1rem;
+transition: var(--transition);
+}
+.form-group input:focus,
+.form-group select:focus {
+outline: none;
+border-color: var(--primary);
+box-shadow: 0 0 0 3px rgba(26, 71, 112, 0.1);
+}
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1.5rem;
+}
+.level-indicator {
+display: inline-block;
+padding: 0.5rem 1.5rem;
+border-radius: 25px;
+font-weight: bold;
+margin: 0.5rem;
+}
+.level-1 { background: rgba(220, 53, 69, 0.15); color: var(--error); }
+.level-2 { background: rgba(255, 193, 7, 0.15); color: var(--warning); }
+.level-3 { background: rgba(46, 125, 50, 0.15); color: var(--secondary); }
+.level-4 { background: rgba(40, 167, 69, 0.15); color: var(--success); }
+.hidden {
+display: none !important;
+}
+.resources-nav {
+display: flex;
+gap: 1rem;
+margin-bottom: 2rem;
+flex-wrap: wrap;
+border-bottom: 2px solid #e0e0e0;
+padding-bottom: 1rem;
+}
+.resource-nav-btn {
+padding: 0.75rem 1.5rem;
+background: #f8f9fa;
+border: 2px solid #e0e0e0;
+border-radius: 25px;
+cursor: pointer;
+transition: var(--transition);
+font-weight: 500;
+color: var(--text);
+}
+.resource-nav-btn:hover, .resource-nav-btn.active {
+background: var(--primary);
+color: white;
+border-color: var(--primary);
+}
+.resource-category {
+display: none;
+}
+.resource-category.active {
+display: block;
+animation: fadeIn 0.3s ease;
+}
+.resource-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 1.5rem;
+margin: 1.5rem 0;
+}
+.resource-card {
+background: white;
+padding: 1.5rem;
+border-radius: var(--border-radius);
+box-shadow: var(--shadow);
+border-left: 4px solid var(--primary);
+transition: var(--transition);
+}
+.resource-card:hover {
+transform: translateY(-3px);
+box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.resource-card h4 {
+color: var(--primary);
+margin-bottom: 0.75rem;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+.resource-card ul {
+margin-left: 1.5rem;
+margin-bottom: 1rem;
+}
+.resource-card li {
+margin-bottom: 0.5rem;
+color: var(--text);
+}
+.resource-link {
+display: block;
+padding: 1rem;
+background: #f8f9fa;
+border-radius: var(--border-radius);
+text-decoration: none;
+color: var(--text);
+border-left: 3px solid var(--primary);
+transition: var(--transition);
+margin-bottom: 1rem;
+}
+.resource-link:hover {
+background: var(--primary);
+color: white;
+transform: translateX(5px);
+}
+.resource-link strong {
+display: block;
+margin-bottom: 0.25rem;
+}
+.resource-link small {
+color: var(--text-light);
+}
+.resource-link:hover small {
+color: rgba(255,255,255,0.8);
+}
+.study-strategy {
+margin-top: 2rem;
+padding: 1.5rem;
+background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+border-radius: var(--border-radius);
+}
+.study-strategy ol {
+margin: 1rem 0 0 1.5rem;
+}
+.study-strategy li {
+margin-bottom: 0.75rem;
+}
+</style>
+</head>
+<body>
+<div class="magazine-container">
+<!-- Header -->
+<header>
+<div class="header-content">
+<div class="logo-section">
+<div class="logo">IED</div>
+<div class="institution-info">
+<h1>IED LOS ROSALES</h1>
+<p>Barranquilla, Colombia | DANE: 308001018358</p>
+</div>
+</div>
+<div class="test-info">
+<strong>Prueba Saber 11°</strong><br>
+Matemáticas • 2025
+</div>
+</div>
+</header>
+<!-- Navigation -->
+<nav class="nav-tabs">
+<div class="nav-tab active" data-section="docente">👨‍🏫 Docente</div>
+<div class="nav-tab" data-section="estudiantes">🎓 Estudiantes</div>
+<div class="nav-tab" data-section="resultados">📊 Resultados</div>
+<div class="nav-tab" data-section="recursos">📚 Recursos</div>
+</nav>
+<!-- DOCENTE SECTION -->
+<section id="docente-section" class="active">
+<h2 class="section-title">👨‍🏫 Información para el Docente</h2>
+<div class="student-banner" style="background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white;">
+<h3>📊 Evaluación de Matemáticas - Saber 11°</h3>
+<p>Herramienta diseñada según el Marco de Referencia del ICFES para preparar estudiantes de la IED Los Rosales</p>
+</div>
+<h3 style="margin: 2rem 0 1rem; color: var(--primary);">📋 Competencias Evaluadas</h3>
+<div class="competencies-grid">
+<div class="competency-card">
+<h4>📊 Interpretación y Representación</h4>
+<p>Comprende y transforma información cuantitativa presentada en distintos formatos como tablas, gráficas y esquemas.</p>
+<span class="percentage">34% de la prueba</span>
+</div>
+<div class="competency-card">
+<h4>🔍 Formulación y Ejecución</h4>
+<p>Plantea e implementa estrategias para solucionar problemas que involucran información cuantitativa o esquemática.</p>
+<span class="percentage">43% de la prueba</span>
+</div>
+<div class="competency-card">
+<h4>💡 Argumentación</h4>
+<p>Valida procedimientos y estrategias matemáticas, justificando la veracidad o falsedad de afirmaciones.</p>
+<span class="percentage">23% de la prueba</span>
+</div>
+</div>
+<h3 style="margin: 2rem 0 1rem; color: var(--primary);">🎯 Aprendizajes Priorizados por el MEN</h3>
+<p>Basado en los resultados de la IED Los Rosales (2025), estos son los aprendizajes que requieren mayor atención:</p>
+<div class="priority-grid">
+<div class="priority-item priority-high">
+<div class="priority-title">⚠️ Estadística: Inferencia muestral</div>
+<div class="priority-percent">72% de respuestas incorrectas</div>
+</div>
+<div class="priority-item priority-high">
+<div class="priority-title">⚠️ Álgebra: Funciones y variación</div>
+<div class="priority-percent">68% de respuestas incorrectas</div>
+</div>
+<div class="priority-item priority-medium">
+<div class="priority-title">⚡ Geometría: Transformaciones</div>
+<div class="priority-percent">58% de respuestas incorrectas</div>
+</div>
+<div class="priority-item priority-medium">
+<div class="priority-title">⚡ Probabilidad: Eventos dependientes</div>
+<div class="priority-percent">52% de respuestas incorrectas</div>
+</div>
+<div class="priority-item priority-low">
+<div class="priority-title">✅ Aritmética: Operaciones básicas</div>
+<div class="priority-percent">31% de respuestas incorrectas</div>
+</div>
+</div>
+<div class="info-box">
+<strong>💡 Consejo para el docente:</strong> Use esta herramienta para identificar áreas de refuerzo. Los resultados se guardan automáticamente y puede visualizarlos en la pestaña "Resultados".
+</div>
+</section>
+<!-- ESTUDIANTES SECTION -->
+<section id="estudiantes-section">
+<h2 class="section-title">🎓 Evaluación para Estudiantes</h2>
+<div class="student-form" id="student-info-form">
+<h3>Información del Estudiante</h3>
+<p style="margin-bottom: 1.5rem; color: var(--text-light);">Por favor, completa tu información antes de comenzar la evaluación.</p>
+<div class="form-row">
+<div class="form-group">
+<label for="student-name">Nombre Completo *</label>
+<input type="text" id="student-name" placeholder="Ej: Juan Pérez Rodríguez" required>
+</div>
+<div class="form-group">
+<label for="student-course">Curso *</label>
+<select id="student-course" required>
+<option value="">Selecciona tu curso</option>
+<option value="11A">11° A</option>
+<option value="11B">11° B</option>
+<option value="11C">11° C</option>
+</select>
+</div>
+</div>
+<div style="text-align: center;">
+<button class="btn btn-primary" id="start-test-btn" disabled>
+<span>🚀</span> Comenzar Evaluación
+</button>
+</div>
+</div>
+<div id="test-container" class="hidden">
+<div id="questions-container">
+</div>
+<div class="action-buttons" id="nav-buttons">
+<button class="btn btn-outline" id="prev-btn" disabled>← Anterior</button>
+<button class="btn btn-primary" id="next-btn">Siguiente →</button>
+<button class="btn btn-secondary" id="submit-btn" style="display: none;">Finalizar Prueba</button>
+</div>
+<div style="text-align: center; margin-top: 1.5rem; color: var(--text-light);">
+Pregunta <span id="current-question">1</span> de <span id="total-questions">20</span>
+</div>
+</div>
+<div id="student-results" class="hidden">
+<div class="results-summary">
+<h3>Tu Puntaje Final</h3>
+<div class="score-display" id="final-score">--</div>
+<div class="performance-level" id="performance-level">Nivel --</div>
+<p id="performance-description">Completa la prueba para ver tu nivel de desempeño.</p>
+</div>
+<h3 style="margin: 2rem 0 1rem; color: var(--primary);">Desempeño por Competencia</h3>
+<div class="competency-results">
+<div class="competency-result">
+<div>📊 Interpretación</div>
+<div class="score" id="comp1-score">--</div>
+<div id="comp1-feedback">--</div>
+</div>
+<div class="competency-result">
+<div>🔍 Formulación</div>
+<div class="score" id="comp2-score">--</div>
+<div id="comp2-feedback">--</div>
+</div>
+<div class="competency-result">
+<div>💡 Argumentación</div>
+<div class="score" id="comp3-score">--</div>
+<div id="comp3-feedback">--</div>
+</div>
+</div>
+<h3 style="margin: 2rem 0 1rem; color: var(--primary);">Competencias a Profundizar</h3>
+<div id="recommendations">
+</div>
+<div class="action-buttons" style="margin-top: 2rem;">
+<button class="btn btn-primary" id="restart-btn">🔄 Intentar de Nuevo</button>
+</div>
+</div>
+</section>
+<!-- RESULTADOS SECTION -->
+<section id="resultados-section">
+<h2 class="section-title">📊 Resultados de Estudiantes</h2>
+<div class="info-box">
+<strong>💡 Panel del Docente:</strong> Visualiza el desempeño de todos los estudiantes para identificar áreas de refuerzo.
+</div>
+<div class="chart-container" style="height: 250px;">
+<canvas id="classPerformanceChart"></canvas>
+</div>
+<h3 style="margin: 2rem 0 1rem; color: var(--primary);">Listado de Estudiantes</h3>
+<div class="results-table-container">
+<table class="data-table" id="results-table">
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Curso</th>
+<th>Fecha</th>
+<th>Puntaje</th>
+<th>Nivel</th>
+<th>Interpretación</th>
+<th>Formulación</th>
+<th>Argumentación</th>
+</tr>
+</thead>
+<tbody id="results-table-body">
+</tbody>
+</table>
+</div>
+<div class="action-buttons" style="margin-top: 2rem;">
+<button class="btn btn-secondary" id="refresh-results-btn">🔄 Actualizar Resultados</button>
+<button class="btn btn-outline" id="clear-results-btn">🗑️ Limpiar Todos los Resultados</button>
+</div>
+</section>
+<!-- RECURSOS SECTION -->
+<section id="recursos-section">
+<h2 class="section-title">📚 Recursos de Estudio</h2>
+<p style="margin-bottom: 2rem; color: var(--text-light);">Navega por las diferentes categorías para encontrar materiales de estudio organizados por tema.</p>
+<!-- Resources Navigation -->
+<div class="resources-nav">
+<button class="resource-nav-btn active" data-category="all">📋 Todos</button>
+<button class="resource-nav-btn" data-category="statistics">📊 Estadística</button>
+<button class="resource-nav-btn" data-category="geometry">📐 Geometría</button>
+<button class="resource-nav-btn" data-category="algebra">➗ Álgebra</button>
+<button class="resource-nav-btn" data-category="links">🔗 Enlaces Oficiales</button>
+</div>
+<!-- All Resources -->
+<div class="resource-category active" id="category-all">
+<div class="resource-grid">
+<div class="resource-card">
+<h4>📊 Estadística</h4>
+<ul>
+<li>Medidas de tendencia central (media, mediana, moda)</li>
+<li>Medidas de dispersión (rango, varianza, desviación estándar)</li>
+<li>Interpretación de gráficas y tablas de frecuencia</li>
+<li>Probabilidad básica y eventos independientes/dependientes</li>
+<li>Inferencia estadística y muestreo</li>
+</ul>
+<small style="color: var(--error); font-weight: 600;">⚠️ Prioridad ALTA (72% incorrectas)</small>
+</div>
+<div class="resource-card">
+<h4>📐 Geometría</h4>
+<ul>
+<li>Propiedades de triángulos, cuadriláteros y polígonos</li>
+<li>Teorema de Pitágoras y relaciones trigonométricas básicas</li>
+<li>Área, perímetro y volumen de figuras planas y sólidos</li>
+<li>Transformaciones geométricas (traslación, rotación, reflexión)</li>
+<li>Coordenadas cartesianas y sistemas de referencia</li>
+</ul>
+<small style="color: var(--warning); font-weight: 600;">⚡ Prioridad MEDIA (58% incorrectas)</small>
+</div>
+<div class="resource-card">
+<h4>➗ Álgebra y Cálculo</h4>
+<ul>
+<li>Operaciones con números racionales, porcentajes y proporciones</li>
+<li>Ecuaciones lineales y sistemas de ecuaciones</li>
+<li>Funciones lineales, cuadráticas y exponenciales</li>
+<li>Patrones, sucesiones y variación directa/inversa</li>
+<li>Modelación de situaciones con lenguaje algebraico</li>
+</ul>
+<small style="color: var(--error); font-weight: 600;">⚠️ Prioridad ALTA (68% incorrectas)</small>
+</div>
+</div>
+</div>
+<!-- Statistics Resources -->
+<div class="resource-category" id="category-statistics">
+<div class="resource-grid">
+<div class="resource-card">
+<h4>📊 Estadística Descriptiva</h4>
+<ul>
+<li>Medidas de tendencia central</li>
+<li>Medidas de dispersión</li>
+<li>Interpretación de gráficas</li>
+</ul>
+<a href="#" class="resource-link" id="link-stats-1">
+<strong>📌 Material de Estudio - Estadística</strong>
+<small>Próximamente - Enlace pendiente</small>
+</a>
+</div>
+<div class="resource-card">
+<h4>📊 Probabilidad</h4>
+<ul>
+<li>Eventos independientes</li>
+<li>Eventos dependientes</li>
+<li>Inferencia estadística</li>
+</ul>
+<a href="#" class="resource-link" id="link-stats-2">
+<strong>📌 Material de Estudio - Probabilidad</strong>
+<small>Próximamente - Enlace pendiente</small>
+</a>
+</div>
+</div>
+</div>
+<!-- Geometry Resources -->
+<div class="resource-category" id="category-geometry">
+<div class="resource-grid">
+<div class="resource-card">
+<h4>📐 Geometría Plana</h4>
+<ul>
+<li>Triángulos y polígonos</li>
+<li>Teorema de Pitágoras</li>
+<li>Área y perímetro</li>
+</ul>
+<a href="#" class="resource-link" id="link-geo-1">
+<strong>📌 Material de Estudio - Geometría Plana</strong>
+<small>Próximamente - Enlace pendiente</small>
+</a>
+</div>
+<div class="resource-card">
+<h4>📐 Geometría del Espacio</h4>
+<ul>
+<li>Volumen de sólidos</li>
+<li>Transformaciones</li>
+<li>Coordenadas</li>
+</ul>
+<a href="#" class="resource-link" id="link-geo-2">
+<strong>📌 Material de Estudio - Geometría del Espacio</strong>
+<small>Próximamente - Enlace pendiente</small>
+</a>
+</div>
+</div>
+</div>
+<!-- Algebra Resources -->
+<div class="resource-category" id="category-algebra">
+<div class="resource-grid">
+<div class="resource-card">
+<h4>➗ Álgebra Básica</h4>
+<ul>
+<li>Ecuaciones lineales</li>
+<li>Sistemas de ecuaciones</li>
+<li>Funciones</li>
+</ul>
+<a href="#" class="resource-link" id="link-alg-1">
+<strong>📌 Material de Estudio - Álgebra Básica</strong>
+<small>Próximamente - Enlace pendiente</small>
+</a>
+</div>
+<div class="resource-card">
+<h4>➗ Funciones y Variación</h4>
+<ul>
+<li>Funciones cuadráticas</li>
+<li>Funciones exponenciales</li>
+<li>Modelación algebraica</li>
+</ul>
+<a href="#" class="resource-link" id="link-alg-2">
+<strong>📌 Material de Estudio - Funciones</strong>
+<small>Próximamente - Enlace pendiente</small>
+</a>
+</div>
+</div>
+</div>
+<!-- Official Links Resources -->
+<div class="resource-category" id="category-links">
+<div class="resource-grid">
+<a href="https://www.icfes.gov.co" target="_blank" class="resource-link" style="border-left-color: var(--primary);">
+<strong>🌐 ICFES Oficial</strong>
+<small>Portal oficial del Instituto Colombiano para la Evaluación de la Educación</small>
+</a>
+<a href="https://www.mineducacion.gov.co" target="_blank" class="resource-link" style="border-left-color: var(--secondary);">
+<strong>🎓 Ministerio de Educación</strong>
+<small>Estándares Básicos de Competencias y lineamientos curriculares</small>
+</a>
+<a href="https://colombiaaprende.edu.co" target="_blank" class="resource-link" style="border-left-color: var(--accent);">
+<strong>📚 Colombia Aprende</strong>
+<small>Recursos educativos abiertos y estrategias de aprendizaje</small>
+</a>
+</div>
+</div>
+<!-- Study Strategy -->
+<div class="study-strategy">
+<strong>💡 Estrategia de Estudio Recomendada:</strong>
+<ol>
+<li><strong>Diagnóstico:</strong> Realiza esta prueba para identificar tus fortalezas y áreas de mejora.</li>
+<li><strong>Enfoque:</strong> Dedica más tiempo a los aprendizajes priorizados con mayor porcentaje de respuestas incorrectas.</li>
+<li><strong>Práctica contextualizada:</strong> Resuelve problemas en contextos locales, nacionales y globales.</li>
+<li><strong>Retroalimentación:</strong> Analiza cuidadosamente las explicaciones de cada pregunta, incluso las que respondiste correctamente.</li>
+<li><strong>Repaso espaciado:</strong> Revisa los conceptos clave en intervalos crecientes para fortalecer la memoria a largo plazo.</li>
+</ol>
+</div>
+</section>
+<!-- Footer -->
+<footer>
+<div class="footer-content">
+<div class="footer-logo">
+<span>IED LOS ROSALES</span>
+</div>
+<p>Preparando estudiantes competentes para la educación superior y la vida ciudadana</p>
+<div class="copyright">
+© 2025 IED Los Rosales - Barranquilla, Colombia. Todos los derechos reservados.<br>
+Esta aplicación es un recurso educativo sin fines de lucro, basado en los lineamientos del MEN y el ICFES.
+</div>
+</div>
+</footer>
+</div>
+<script>
+// ==================== DATA: QUESTIONS ====================
+const questions = [
+{
+id: 1,
+context: "local",
+competency: "interpretation",
+content: "statistics",
+question: "En el barrio Los Rosales de Barranquilla, una encuesta a 100 familias registró el número de hijos por hogar. La tabla muestra los resultados:<br><br><table class='data-table'><thead><tr><th>N° de hijos</th><th>N° de familias</th></tr></thead><tbody><tr><td>0</td><td>15</td></tr><tr><td>1</td><td>35</td></tr><tr><td>2</td><td>30</td></tr><tr><td>3</td><td>15</td></tr><tr><td>4 o más</td><td>5</td></tr></tbody></table><br>¿Cuál es la mediana del número de hijos por familia?",
+options: ["1 hijo", "1.5 hijos", "2 hijos", "2.5 hijos"],
+correct: 1,
+explanation: "La mediana está entre la posición 50 y 51 (100/2). Frecuencias acumuladas: 15 (0 hijos) + 35 (1 hijo) = 50 familias. La posición 50 corresponde a 1 hijo, y la 51 a 2 hijos. Mediana = (1+2)/2 = 1.5 hijos.",
+latex: null
+},
+{
+id: 2,
+context: "national",
+competency: "formulation",
+content: "algebra",
+question: "El precio de la gasolina en Colombia aumentó un 8% en enero y luego un 5% en febrero. Si el precio inicial era de $12,000 por galón, ¿cuál es la expresión que representa el precio final después de los dos aumentos?",
+options: ["$12,000 × (1 + 0.08 + 0.05)$", "$12,000 × 1.08 × 1.05$", "$12,000 × (1.08 + 1.05)$", "$12,000 + 12,000 × 0.08 + 12,000 × 0.05$"],
+correct: 1,
+explanation: "Los aumentos porcentuales sucesivos se aplican de forma multiplicativa, no aditiva. Primero: $12,000 × 1.08$. Luego, sobre este nuevo valor: $(12,000 × 1.08) × 1.05 = 12,000 × 1.08 × 1.05$.",
+latex: "12,000 \\times 1.08 \\times 1.05"
+},
+{
+id: 3,
+context: "global",
+competency: "argumentation",
+content: "geometry",
+question: "Un arquitecto diseña un parque circular con radio de 30 metros. Para instalar una cerca perimetral, calcula que necesita $60\\pi$ metros de material. Un colega afirma que esto es incorrecto porque el perímetro de un círculo es $2\\pi r$. ¿Es correcta la afirmación del colega?",
+options: ["Sí, porque el perímetro es $2\\pi r = 2\\pi(30) = 60\\pi$, por lo tanto el cálculo es correcto y la afirmación del colega es falsa.", "No, porque el perímetro es $\\pi r^2 = \\pi(30)^2 = 900\\pi$, entonces sí necesita más material.", "Sí, porque el colega confundió área con perímetro, pero el cálculo original es correcto.", "No, porque para una cerca se debe considerar el diámetro, no el radio."],
+correct: 0,
+explanation: "El perímetro (circunferencia) de un círculo es $C = 2\\pi r$. Con $r = 30$ m: $C = 2\\pi(30) = 60\\pi$ metros. El arquitecto calculó correctamente.",
+latex: "C = 2\\pi r = 2\\pi(30) = 60\\pi"
+},
+{
+id: 4,
+context: "local",
+competency: "interpretation",
+content: "algebra",
+question: "En el transporte masivo de Barranquilla, la tarifa base es de $2,500 y se cobra $300 adicionales por cada kilómetro recorrido. La función que representa el costo $C$ en pesos para un viaje de $x$ kilómetros es $C(x) = 300x + 2500$. ¿Cuál es el costo de un viaje de 8 kilómetros?",
+options: ["$2,400", "$4,900", "$5,100", "$24,000"],
+correct: 1,
+explanation: "Sustituimos $x = 8$ en la función: $C(8) = 300(8) + 2500 = 2400 + 2500 = 4900$. El costo es $4,900 pesos.",
+latex: "C(8) = 300(8) + 2500 = 4900"
+},
+{
+id: 5,
+context: "national",
+competency: "formulation",
+content: "statistics",
+question: "El ICFES reporta que el 65% de los estudiantes de grado 11° en Colombia aprueba matemáticas. En una muestra aleatoria de 200 estudiantes de una región, ¿cuántos se espera que aprueben, aproximadamente?",
+options: ["65 estudiantes", "130 estudiantes", "150 estudiantes", "165 estudiantes"],
+correct: 1,
+explanation: "El 65% de 200 estudiantes es: $0.65 × 200 = 130$. Se espera que aproximadamente 130 estudiantes aprueben.",
+latex: "0.65 \\times 200 = 130"
+},
+{
+id: 6,
+context: "global",
+competency: "argumentation",
+content: "algebra",
+question: "Un estudiante afirma que la ecuación $2x + 3 = 2x + 5$ tiene solución $x = 1$. Otro estudiante dice que no tiene solución. ¿Quién tiene la razón?",
+options: ["El primer estudiante, porque al reemplazar $x=1$: $2(1)+3 = 5$ y $2(1)+5=7$, y $5 \\neq 7$, por lo tanto $x=1$ no es solución.", "El segundo estudiante, porque al simplificar: $2x + 3 = 2x + 5 \\Rightarrow 3 = 5$, lo cual es falso, indicando que no hay solución.", "Ambos, porque la ecuación tiene infinitas soluciones si se considera el conjunto de los números complejos.", "Ninguno, porque la solución es $x = 0$."],
+correct: 1,
+explanation: "Al restar $2x$ de ambos lados: $3 = 5$, una contradicción. Esto indica que la ecuación no tiene solución en los números reales.",
+latex: "2x + 3 = 2x + 5 \\Rightarrow 3 = 5 \\text{ (contradicción)}"
+},
+{
+id: 7,
+context: "local",
+competency: "interpretation",
+content: "geometry",
+question: "Una cancha de fútbol en el IED Los Rosales tiene forma rectangular con largo de 90 m y ancho de 60 m. Si se dibuja a escala 1:1000 en un plano, ¿cuáles son las dimensiones en el plano?",
+options: ["9 cm × 6 cm", "90 cm × 60 cm", "0.9 cm × 0.6 cm", "9 m × 6 m"],
+correct: 0,
+explanation: "Escala 1:1000 significa que 1 cm en el plano representa 1000 cm (10 m) en la realidad. Largo: $90 \\text{ m} = 9000 \\text{ cm} ÷ 1000 = 9 \\text{ cm}$. Ancho: $60 \\text{ m} = 6000 \\text{ cm} ÷ 1000 = 6 \\text{ cm}$.",
+latex: "90\\text{ m} = 9000\\text{ cm} \\div 1000 = 9\\text{ cm}"
+},
+{
+id: 8,
+context: "national",
+competency: "formulation",
+content: "algebra",
+question: "La población de una ciudad colombiana crece según el modelo $P(t) = 500,000 · (1.02)^t$, donde $t$ es el tiempo en años. ¿Qué representa el número 1.02 en este modelo?",
+options: ["La población inicial de la ciudad", "El tiempo necesario para duplicar la población", "La tasa de crecimiento anual del 2%", "La población después de un año"],
+correct: 2,
+explanation: "En el modelo exponencial $P(t) = P_0 · (1 + r)^t$, el término $(1+r)$ representa el factor de crecimiento. Aquí, $1.02 = 1 + 0.02$, donde $0.02 = 2\\%$ es la tasa de crecimiento anual.",
+latex: "P(t) = 500,000 \\cdot (1.02)^t, \\quad r = 0.02 = 2\\%"
+},
+{
+id: 9,
+context: "global",
+competency: "argumentation",
+content: "statistics",
+question: "En un estudio internacional, se afirma que la correlación entre horas de estudio y calificación en matemáticas es $r = 0.85$. Un estudiante concluye que estudiar más horas causa directamente mejores calificaciones. ¿Es válida esta conclusión?",
+options: ["Sí, porque una correlación alta indica causalidad directa.", "No, porque correlación no implica causalidad; pueden existir variables intervinientes.", "Sí, porque el valor $r = 0.85$ está muy cerca de 1, lo que prueba la relación causa-efecto.", "No, porque la correlación solo se aplica a variables cualitativas."],
+correct: 1,
+explanation: "Una correlación alta ($r = 0.85$) indica una fuerte relación lineal, pero no prueba causalidad. Pueden existir variables de confusión (motivación, recursos, apoyo familiar) que influyan en ambas variables.",
+latex: "r = 0.85 \\text{ (correlación fuerte, pero no causalidad)}"
+},
+{
+id: 10,
+context: "local",
+competency: "formulation",
+content: "geometry",
+question: "Para pintar las paredes de un salón de clases de 8 m × 6 m × 3 m (largo × ancho × alto), se necesita cubrir 4 paredes (sin techo ni piso). Si cada litro de pintura rinde 10 m², ¿cuántos litros se necesitan como mínimo?",
+options: ["8.4 litros", "16.8 litros", "25.2 litros", "42 litros"],
+correct: 0,
+explanation: "Área de paredes: 2 paredes de 8×3 m: $2 × (8 × 3) = 48$ m². 2 paredes de 6×3 m: $2 × (6 × 3) = 36$ m². Total: $48 + 36 = 84$ m². Litros necesarios: $84 ÷ 10 = 8.4$.",
+latex: "2(8\\times3) + 2(6\\times3) = 48 + 36 = 84\\text{ m}^2; \\quad 84 \\div 10 = 8.4\\text{ L}"
+},
+{
+id: 11,
+context: "national",
+competency: "interpretation",
+content: "statistics",
+question: "La gráfica muestra la distribución de puntajes en matemáticas del Saber 11° en Colombia (2024). Si el 25% de los estudiantes obtuvo menos de 40 puntos, y el 75% obtuvo menos de 65 puntos, ¿cuál es el rango intercuartílico (IQR)?",
+options: ["25 puntos", "40 puntos", "65 puntos", "105 puntos"],
+correct: 0,
+explanation: "El primer cuartil (Q1) es el valor por debajo del cual está el 25% de los datos: Q1 = 40. El tercer cuartil (Q3) es el valor por debajo del cual está el 75%: Q3 = 65. El rango intercuartílico es IQR = Q3 - Q1 = 65 - 40 = 25 puntos.",
+latex: "\\text{IQR} = Q_3 - Q_1 = 65 - 40 = 25"
+},
+{
+id: 12,
+context: "global",
+competency: "formulation",
+content: "algebra",
+question: "La fórmula para convertir grados Celsius (°C) a Fahrenheit (°F) es $F = \\frac{9}{5}C + 32$. Si la temperatura en Bogotá es 15°C, ¿cuál es la temperatura equivalente en °F?",
+options: ["45°F", "59°F", "67°F", "77°F"],
+correct: 1,
+explanation: "Sustituimos $C = 15$: $F = \\frac{9}{5}(15) + 32 = 27 + 32 = 59$. La temperatura es 59°F.",
+latex: "F = \\frac{9}{5}(15) + 32 = 27 + 32 = 59"
+},
+{
+id: 13,
+context: "local",
+competency: "argumentation",
+content: "geometry",
+question: "Un triángulo tiene lados de 5 cm, 12 cm y 13 cm. Un estudiante afirma que es rectángulo porque $5^2 + 12^2 = 13^2$. ¿Es correcta su afirmación?",
+options: ["Sí, porque cumple el teorema de Pitágoras: $a^2 + b^2 = c^2$.", "No, porque el teorema de Pitágoras solo aplica si el triángulo ya es rectángulo.", "Sí, pero solo si el lado de 13 cm es la hipotenusa.", "Ambas A y C son correctas."],
+correct: 3,
+explanation: "Verificamos: $5^2 + 12^2 = 25 + 144 = 169 = 13^2$. Por el recíproco del teorema de Pitágoras, si $a^2 + b^2 = c^2$, entonces el triángulo es rectángulo con hipotenusa $c$. Aquí, 13 cm debe ser la hipotenusa (el lado más largo). Ambas afirmaciones A y C son correctas.",
+latex: "5^2 + 12^2 = 25 + 144 = 169 = 13^2 \\Rightarrow \\text{triángulo rectángulo}"
+},
+{
+id: 14,
+context: "national",
+competency: "interpretation",
+content: "algebra",
+question: "La producción de café en Colombia (en millones de toneladas) se modela con $P(t) = -0.1t^2 + 2t + 10$, donde $t$ es el tiempo en años desde 2020. ¿En qué año se espera la máxima producción?",
+options: ["2020", "2025", "2030", "2035"],
+correct: 2,
+explanation: "La función es cuadrática con $a = -0.1 < 0$, por lo tanto tiene un máximo en el vértice: $t = -\\frac{b}{2a} = -\\frac{2}{2(-0.1)} = 10$. Como $t=0$ corresponde a 2020, $t=10$ corresponde a 2030.",
+latex: "t = -\\frac{b}{2a} = -\\frac{2}{2(-0.1)} = 10 \\Rightarrow 2020 + 10 = 2030"
+},
+{
+id: 15,
+context: "global",
+competency: "formulation",
+content: "statistics",
+question: "En un experimento, la probabilidad de que un dispositivo funcione correctamente es 0.95. Si se prueban 3 dispositivos independientes, ¿cuál es la probabilidad de que los tres funcionen?",
+options: ["0.857", "0.902", "0.950", "0.997"],
+correct: 0,
+explanation: "Para eventos independientes, la probabilidad conjunta es el producto: $P(\\text{los 3}) = 0.95 × 0.95 × 0.95 = 0.95^3 = 0.857375 ≈ 0.857$.",
+latex: "P = 0.95^3 = 0.857375 \\approx 0.857"
+},
+{
+id: 16,
+context: "local",
+competency: "argumentation",
+content: "algebra",
+question: "Un estudiante resuelve la ecuación $\\frac{x}{3} + 2 = 5$ y obtiene $x = 9$. Otro estudiante dice que la solución es $x = 1$. ¿Quién tiene la razón?",
+options: ["El primer estudiante, porque $\\frac{9}{3} + 2 = 3 + 2 = 5$.", "El segundo estudiante, porque $\\frac{1}{3} + 2 = \\frac{7}{3} \\neq 5$.", "Ambos, porque la ecuación tiene dos soluciones.", "Ninguno, porque la solución es $x = 6$."],
+correct: 0,
+explanation: "Resolvemos: $\\frac{x}{3} + 2 = 5 \\Rightarrow \\frac{x}{3} = 3 \\Rightarrow x = 9$. Verificamos: $\\frac{9}{3} + 2 = 3 + 2 = 5$. El primer estudiante tiene la razón.",
+latex: "\\frac{x}{3} + 2 = 5 \\Rightarrow \\frac{x}{3} = 3 \\Rightarrow x = 9"
+},
+{
+id: 17,
+context: "national",
+competency: "interpretation",
+content: "geometry",
+question: "El mapa de Colombia a escala 1:5,000,000 muestra que la distancia entre Bogotá y Medellín es de 4.8 cm. ¿Cuál es la distancia real aproximada en kilómetros?",
+options: ["24 km", "240 km", "480 km", "2,400 km"],
+correct: 1,
+explanation: "Escala 1:5,000,000 significa 1 cm en el mapa = 5,000,000 cm en la realidad. Distancia real: $4.8 × 5,000,000 = 24,000,000$ cm. Convertimos a km: $24,000,000 \\text{ cm} = 240,000 \\text{ m} = 240 \\text{ km}$.",
+latex: "4.8 \\times 5,000,000 \\text{ cm} = 24,000,000 \\text{ cm} = 240 \\text{ km}"
+},
+{
+id: 18,
+context: "global",
+competency: "formulation",
+content: "algebra",
+question: "La población mundial se estima en 8,000 millones en 2024 y crece a una tasa del 1% anual. ¿Cuál expresión modela la población $P$ (en millones) después de $t$ años?",
+options: ["$P(t) = 8000 + 0.01t$", "$P(t) = 8000(0.01)^t$", "$P(t) = 8000(1.01)^t$", "$P(t) = 8000 + 8000(0.01)^t$"],
+correct: 2,
+explanation: "Crecimiento exponencial con tasa $r = 1\\% = 0.01$: $P(t) = P_0(1+r)^t = 8000(1.01)^t$.",
+latex: "P(t) = P_0(1+r)^t = 8000(1.01)^t"
+},
+{
+id: 19,
+context: "local",
+competency: "argumentation",
+content: "statistics",
+question: "En una encuesta a estudiantes de Barranquilla, el promedio de horas de sueño es 7.2 con desviación estándar 1.5. Un estudiante afirma que 'la mayoría duerme entre 5.7 y 8.7 horas'. ¿Es razonable esta afirmación?",
+options: ["Sí, porque 5.7 y 8.7 están a una desviación estándar del promedio, y en distribuciones normales ~68% de los datos están en este rango.", "No, porque la desviación estándar mide dispersión, no el rango donde está la mayoría.", "Sí, pero solo si la distribución es simétrica; de lo contrario, no se puede garantizar.", "Ambas A y C son correctas."],
+correct: 3,
+explanation: "El rango [5.7, 8.7] = [7.2-1.5, 7.2+1.5] es ±1 desviación estándar. En distribuciones normales, ~68% de los datos caen en este rango ('la mayoría'). Sin embargo, esto asume normalidad; si la distribución es sesgada, la proporción puede variar. Ambas afirmaciones son válidas.",
+latex: "[\\mu - \\sigma, \\mu + \\sigma] = [7.2 - 1.5, 7.2 + 1.5] = [5.7, 8.7]"
+},
+{
+id: 20,
+context: "national",
+competency: "formulation",
+content: "geometry",
+question: "Un tanque de agua cilíndrico tiene radio de base 2 m y altura 5 m. ¿Cuál es su volumen en metros cúbicos? (Usa $\\pi ≈ 3.14$)",
+options: ["31.4 m³", "62.8 m³", "125.6 m³", "251.2 m³"],
+correct: 1,
+explanation: "Volumen de cilindro: $V = \\pi r^2 h = 3.14 × (2)^2 × 5 = 3.14 × 4 × 5 = 3.14 × 20 = 62.8$ m³.",
+latex: "V = \\pi r^2 h = 3.14 \\times 2^2 \\times 5 = 62.8 \\text{ m}^3"
+}
+];
+
+// ==================== APP STATE ====================
+let currentQuestionIndex = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let testCompleted = false;
+let currentStudent = {
+name: '',
+course: '',
+date: ''
+};
+let studentResults = {
+totalScore: 0,
+competencyScores: {
+interpretation: { correct: 0, total: 0 },
+formulation: { correct: 0, total: 0 },
+argumentation: { correct: 0, total: 0 }
+},
+contentScores: {
+statistics: { correct: 0, total: 0 },
+geometry: { correct: 0, total: 0 },
+algebra: { correct: 0, total: 0 }
+}
+};
+
+// ==================== DOM ELEMENTS ====================
+const studentInfoForm = document.getElementById('student-info-form');
+const testContainer = document.getElementById('test-container');
+const studentResultsContainer = document.getElementById('student-results');
+const questionsContainer = document.getElementById('questions-container');
+const studentNameInput = document.getElementById('student-name');
+const studentCourseInput = document.getElementById('student-course');
+const startTestBtn = document.getElementById('start-test-btn');
+const currentQuestionEl = document.getElementById('current-question');
+const totalQuestionsEl = document.getElementById('total-questions');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const submitBtn = document.getElementById('submit-btn');
+const navButtons = document.getElementById('nav-buttons');
+const navTabs = document.querySelectorAll('.nav-tab');
+const sections = document.querySelectorAll('section');
+
+// ==================== INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', () => {
+totalQuestionsEl.textContent = questions.length;
+renderQuestion();
+setupEventListeners();
+initCharts();
+setupResourcesNavigation();
+loadAllStudentResults();
+});
+
+// ==================== EVENT LISTENERS ====================
+function setupEventListeners() {
+// Navigation tabs - FIXED navigation
+navTabs.forEach(tab => {
+tab.addEventListener('click', function() {
+const section = this.dataset.section;
+
+// Remove active class from all tabs and sections
+navTabs.forEach(t => t.classList.remove('active'));
+sections.forEach(s => s.classList.remove('active'));
+
+// Add active class to selected tab and section
+this.classList.add('active');
+const targetSection = document.getElementById(`${section}-section`);
+if (targetSection) {
+targetSection.classList.add('active');
+}
+
+if (section === 'resultados') {
+loadAllStudentResults();
+}
+});
+});
+
+// Student info form validation
+studentNameInput.addEventListener('input', validateStudentInfo);
+studentCourseInput.addEventListener('change', validateStudentInfo);
+
+// Start test button
+startTestBtn.addEventListener('click', startTest);
+
+// Question navigation
+prevBtn.addEventListener('click', () => {
+if (currentQuestionIndex > 0) {
+currentQuestionIndex--;
+renderQuestion();
+}
+});
+
+nextBtn.addEventListener('click', () => {
+if (currentQuestionIndex < questions.length - 1) {
+currentQuestionIndex++;
+renderQuestion();
+} else if (!testCompleted) {
+nextBtn.style.display = 'none';
+submitBtn.style.display = 'inline-flex';
+}
+});
+
+submitBtn.addEventListener('click', calculateResults);
+
+// Restart button
+document.getElementById('restart-btn').addEventListener('click', restartTest);
+
+// Refresh results button
+document.getElementById('refresh-results-btn').addEventListener('click', loadAllStudentResults);
+
+// Clear results button
+document.getElementById('clear-results-btn').addEventListener('click', clearAllResults);
+}
+
+// ==================== RESOURCES NAVIGATION ====================
+function setupResourcesNavigation() {
+const resourceNavBtns = document.querySelectorAll('.resource-nav-btn');
+const resourceCategories = document.querySelectorAll('.resource-category');
+
+resourceNavBtns.forEach(btn => {
+btn.addEventListener('click', () => {
+// Remove active class from all buttons
+resourceNavBtns.forEach(b => b.classList.remove('active'));
+// Add active class to clicked button
+btn.classList.add('active');
+
+// Hide all categories
+resourceCategories.forEach(cat => cat.classList.remove('active'));
+
+// Show selected category
+const category = btn.dataset.category;
+if (category === 'all') {
+document.getElementById('category-all').classList.add('active');
+} else {
+document.getElementById(`category-${category}`).classList.add('active');
+}
+});
+});
+}
+
+// ==================== VALIDATE STUDENT INFO ====================
+function validateStudentInfo() {
+const name = studentNameInput.value.trim();
+const course = studentCourseInput.value;
+if (name.length >= 5 && course) {
+startTestBtn.disabled = false;
+} else {
+startTestBtn.disabled = true;
+}
+}
+
+// ==================== START TEST ====================
+function startTest() {
+currentStudent.name = studentNameInput.value.trim();
+currentStudent.course = studentCourseInput.value;
+currentStudent.date = new Date().toLocaleDateString('es-CO');
+studentInfoForm.classList.add('hidden');
+testContainer.classList.remove('hidden');
+renderQuestion();
+}
+
+// ==================== RENDER QUESTION ====================
+function renderQuestion() {
+const question = questions[currentQuestionIndex];
+currentQuestionEl.textContent = currentQuestionIndex + 1;
+prevBtn.disabled = currentQuestionIndex === 0;
+
+if (currentQuestionIndex === questions.length - 1) {
+if (!testCompleted) {
+nextBtn.style.display = 'none';
+submitBtn.style.display = 'inline-flex';
+}
+} else {
+nextBtn.style.display = 'inline-flex';
+submitBtn.style.display = 'none';
+}
+
+const contextLabels = {
+local: '🏠 Local',
+national: '🇨🇴 Nacional',
+global: '🌍 Global'
+};
+
+let html = `
+<div class="question-container">
+<div class="question-header">
+<div class="question-number">${question.id}</div>
+<span class="question-context context-${question.context}">${contextLabels[question.context]}</span>
+</div>
+<div class="question-text">${question.question}</div>
+`;
+
+if (question.latex) {
+html += `<div style="text-align: center; margin: 1rem 0; font-style: italic; color: var(--primary);">
+Fórmula clave: $${question.latex}$
+</div>`;
+}
+
+html += `<div class="options-grid">`;
+question.options.forEach((option, index) => {
+const isSelected = userAnswers[currentQuestionIndex] === index;
+const isCorrect = index === question.correct;
+const isAnswered = userAnswers[currentQuestionIndex] !== null;
+let optionClass = 'option';
+if (isAnswered) {
+if (isSelected && isCorrect) optionClass += ' correct';
+else if (isSelected && !isCorrect) optionClass += ' incorrect';
+else if (isCorrect) optionClass += ' correct';
+}
+if (isSelected && !isAnswered) optionClass += ' selected';
+html += `
+<div class="${optionClass}" data-index="${index}">
+<span class="option-letter">${String.fromCharCode(65 + index)}</span>
+<span class="option-text">${option}</span>
+</div>
+`;
+});
+
+html += `</div>`;
+
+if (userAnswers[currentQuestionIndex] !== null) {
+const isCorrect = userAnswers[currentQuestionIndex] === question.correct;
+html += `
+<div class="feedback ${isCorrect ? 'correct' : 'incorrect'} show">
+<h4>${isCorrect ? '✅ ¡Correcto!' : '❌ Incorrecto'}</h4>
+<div class="feedback-content">${question.explanation}</div>
+</div>
+`;
+}
+
+html += `</div>`;
+questionsContainer.innerHTML = html;
+
+document.querySelectorAll('.option').forEach(option => {
+option.addEventListener('click', () => {
+if (userAnswers[currentQuestionIndex] !== null) return;
+const index = parseInt(option.dataset.index);
+userAnswers[currentQuestionIndex] = index;
+
+document.querySelectorAll('.option').forEach(opt => {
+opt.classList.remove('selected');
+if (parseInt(opt.dataset.index) === question.correct) opt.classList.add('correct');
+if (parseInt(opt.dataset.index) === index && index !== question.correct) opt.classList.add('incorrect');
+});
+
+const isCorrect = index === question.correct;
+const feedback = document.createElement('div');
+feedback.className = `feedback ${isCorrect ? 'correct' : 'incorrect'} show`;
+feedback.innerHTML = `
+<h4>${isCorrect ? '✅ ¡Correcto!' : '❌ Incorrecto'}</h4>
+<div class="feedback-content">${question.explanation}</div>
+`;
+questionsContainer.querySelector('.question-container').appendChild(feedback);
+
+updateResultsTracking(question, isCorrect);
+
+if (window.MathJax) MathJax.typesetPromise();
+});
+});
+
+if (window.MathJax) MathJax.typesetPromise();
+}
+
+// ==================== RESULTS TRACKING ====================
+function updateResultsTracking(question, isCorrect) {
+if (question.competency === 'interpretation') {
+studentResults.competencyScores.interpretation.total++;
+if (isCorrect) studentResults.competencyScores.interpretation.correct++;
+} else if (question.competency === 'formulation') {
+studentResults.competencyScores.formulation.total++;
+if (isCorrect) studentResults.competencyScores.formulation.correct++;
+} else if (question.competency === 'argumentation') {
+studentResults.competencyScores.argumentation.total++;
+if (isCorrect) studentResults.competencyScores.argumentation.correct++;
+}
+
+if (question.content === 'statistics') {
+studentResults.contentScores.statistics.total++;
+if (isCorrect) studentResults.contentScores.statistics.correct++;
+} else if (question.content === 'geometry') {
+studentResults.contentScores.geometry.total++;
+if (isCorrect) studentResults.contentScores.geometry.correct++;
+} else if (question.content === 'algebra') {
+studentResults.contentScores.algebra.total++;
+if (isCorrect) studentResults.contentScores.algebra.correct++;
+}
+}
+
+// ==================== CALCULATE RESULTS ====================
+function calculateResults() {
+testCompleted = true;
+const correctCount = userAnswers.filter((answer, index) =>
+answer === questions[index].correct
+).length;
+studentResults.totalScore = Math.round((correctCount / questions.length) * 100);
+
+let level, levelNum, description;
+if (studentResults.totalScore <= 35) {
+level = "Nivel 1";
+levelNum = 1;
+description = "Desempeño mínimo: Necesitas fortalecer comparación de datos y análisis.";
+} else if (studentResults.totalScore <= 50) {
+level = "Nivel 2";
+levelNum = 2;
+description = "Desempeño básico: Comparas datos. Trabaja en manipulación aritmética.";
+} else if (studentResults.totalScore <= 70) {
+level = "Nivel 3";
+levelNum = 3;
+description = "Desempeño adecuado: Resuelves problemas básicos. Enfócate en modelación algebraica.";
+} else {
+level = "Nivel 4";
+levelNum = 4;
+description = "Desempeño sobresaliente: ¡Excelente preparación!";
+}
+
+saveStudentResult({
+name: currentStudent.name,
+course: currentStudent.course,
+date: currentStudent.date,
+score: studentResults.totalScore,
+level: level,
+levelNum: levelNum,
+competencies: {
+interpretation: studentResults.competencyScores.interpretation.total > 0 ?
+Math.round((studentResults.competencyScores.interpretation.correct / studentResults.competencyScores.interpretation.total) * 100) : 0,
+formulation: studentResults.competencyScores.formulation.total > 0 ?
+Math.round((studentResults.competencyScores.formulation.correct / studentResults.competencyScores.formulation.total) * 100) : 0,
+argumentation: studentResults.competencyScores.argumentation.total > 0 ?
+Math.round((studentResults.competencyScores.argumentation.correct / studentResults.competencyScores.argumentation.total) * 100) : 0
+}
+});
+
+displayStudentResults(level, description);
+}
+
+// ==================== SAVE STUDENT RESULT ====================
+function saveStudentResult(resultData) {
+let allResults = JSON.parse(localStorage.getItem('studentResults') || '[]');
+allResults.push(resultData);
+localStorage.setItem('studentResults', JSON.stringify(allResults));
+}
+
+// ==================== DISPLAY STUDENT RESULTS ====================
+function displayStudentResults(level, description) {
+testContainer.classList.add('hidden');
+studentResultsContainer.classList.remove('hidden');
+
+document.getElementById('final-score').textContent = studentResults.totalScore;
+document.getElementById('performance-level').textContent = level;
+document.getElementById('performance-description').textContent = description;
+
+const competencies = [
+{ id: 'comp1', key: 'interpretation', name: 'Interpretación' },
+{ id: 'comp2', key: 'formulation', name: 'Formulación' },
+{ id: 'comp3', key: 'argumentation', name: 'Argumentación' }
+];
+
+competencies.forEach(comp => {
+const scoreData = studentResults.competencyScores[comp.key];
+const score = scoreData.total > 0 ? Math.round((scoreData.correct / scoreData.total) * 100) : 0;
+document.getElementById(`${comp.id}-score`).textContent = score;
+let feedback = score >= 80 ? '✅ Dominio excelente' : score >= 60 ? '👍 Buen desempeño' : score >= 40 ? '⚠️ Necesita práctica' : '❌ Requiere refuerzo';
+document.getElementById(`${comp.id}-feedback`).textContent = feedback;
+});
+
+generateRecommendations();
+}
+
+// ==================== GENERATE RECOMMENDATIONS ====================
+function generateRecommendations() {
+const recommendations = [];
+Object.entries(studentResults.competencyScores).forEach(([key, data]) => {
+const percentage = data.total > 0 ? (data.correct / data.total) * 100 : 0;
+if (percentage < 60) {
+const names = {
+interpretation: '📊 Interpretación y representación',
+formulation: '🔍 Formulación y ejecución',
+argumentation: '💡 Argumentación'
+};
+recommendations.push(`
+<div class="priority-item priority-high">
+<div class="priority-title">⚠️ ${names[key]}</div>
+<div class="priority-percent">${Math.round(percentage)}% de aciertos - Practica con problemas contextualizados</div>
+</div>
+`);
+}
+});
+
+if (recommendations.length === 0) {
+recommendations.push(`
+<div class="priority-item priority-low">
+<div class="priority-title">✅ ¡Excelente desempeño general!</div>
+<div class="priority-percent">Mantén la práctica con preguntas de mayor complejidad (Nivel 4)</div>
+</div>
+`);
+}
+
+document.getElementById('recommendations').innerHTML = recommendations.join('');
+}
+
+// ==================== LOAD ALL STUDENT RESULTS ====================
+function loadAllStudentResults() {
+let allResults = JSON.parse(localStorage.getItem('studentResults') || '[]');
+const tbody = document.getElementById('results-table-body');
+tbody.innerHTML = '';
+
+if (allResults.length === 0) {
+tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-light);">No hay resultados registrados. Los estudiantes deben completar la prueba primero.</td></tr>';
+updateClassPerformanceChart([]);
+return;
+}
+
+allResults.forEach(result => {
+const levelBadgeClass = `level-${result.levelNum}`;
+const row = document.createElement('tr');
+row.innerHTML = `
+<td><strong>${result.name}</strong></td>
+<td>${result.course}</td>
+<td>${result.date}</td>
+<td><strong>${result.score}%</strong></td>
+<td><span class="level-indicator ${levelBadgeClass}">${result.level}</span></td>
+<td>${result.competencies.interpretation}%</td>
+<td>${result.competencies.formulation}%</td>
+<td>${result.competencies.argumentation}%</td>
+`;
+tbody.appendChild(row);
+});
+
+updateClassPerformanceChart(allResults);
+}
+
+// ==================== UPDATE CLASS PERFORMANCE CHART ====================
+function updateClassPerformanceChart(allResults) {
+const ctx = document.getElementById('classPerformanceChart').getContext('2d');
+if (window.classPerformanceChart) {
+window.classPerformanceChart.destroy();
+}
+
+if (allResults.length === 0) return;
+
+const levelCounts = [0, 0, 0, 0];
+allResults.forEach(r => {
+levelCounts[r.levelNum - 1]++;
+});
+
+window.classPerformanceChart = new Chart(ctx, {
+type: 'bar',
+data: {
+labels: ['Nivel 1', 'Nivel 2', 'Nivel 3', 'Nivel 4'],
+datasets: [{
+label: 'Número de Estudiantes',
+data: levelCounts,
+backgroundColor: [
+'rgba(220, 53, 69, 0.7)',
+'rgba(255, 193, 7, 0.7)',
+'rgba(46, 125, 50, 0.7)',
+'rgba(40, 167, 69, 0.7)'
+],
+borderColor: [
+'rgba(220, 53, 69, 1)',
+'rgba(255, 193, 7, 1)',
+'rgba(46, 125, 50, 1)',
+'rgba(40, 167, 69, 1)'
+],
+borderWidth: 2
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+title: {
+display: true,
+text: 'Distribución de Niveles de Desempeño - ICFES',
+font: { size: 14, weight: 'bold' }
+}
+},
+scales: {
+y: {
+beginAtZero: true,
+title: {
+display: true,
+text: 'Número de Estudiantes'
+}
+}
+}
+}
+});
+}
+
+// ==================== CLEAR ALL RESULTS ====================
+function clearAllResults() {
+if (confirm('¿Estás seguro de que deseas eliminar todos los resultados? Esta acción no se puede deshacer.')) {
+localStorage.removeItem('studentResults');
+loadAllStudentResults();
+alert('Resultados eliminados correctamente.');
+}
+}
+
+// ==================== CHARTS ====================
+function initCharts() {
+const contentCtx = document.getElementById('contentChart');
+if (contentCtx) {
+new Chart(contentCtx.getContext('2d'), {
+type: 'doughnut',
+data: {
+labels: ['Estadística (35-40%)', 'Geometría (20-35%)', 'Álgebra y Cálculo (35-40%)'],
+datasets: [{
+data: [37, 28, 35],
+backgroundColor: [
+'rgba(46, 125, 50, 0.8)',
+'rgba(26, 71, 112, 0.8)',
+'rgba(249, 168, 37, 0.8)'
+],
+borderColor: [
+'rgba(46, 125, 50, 1)',
+'rgba(26, 71, 112, 1)',
+'rgba(249, 168, 37, 1)'
+],
+borderWidth: 2
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+legend: {
+position: 'bottom',
+labels: {
+padding: 20,
+font: { size: 11 }
+}
+},
+title: {
+display: true,
+text: 'Distribución de Contenidos en la Prueba',
+font: { size: 14, weight: 'bold' }
+}
+}
+}
+});
+}
+}
+
+// ==================== RESTART TEST ====================
+function restartTest() {
+currentQuestionIndex = 0;
+userAnswers = new Array(questions.length).fill(null);
+testCompleted = false;
+studentResults = {
+totalScore: 0,
+competencyScores: {
+interpretation: { correct: 0, total: 0 },
+formulation: { correct: 0, total: 0 },
+argumentation: { correct: 0, total: 0 }
+},
+contentScores: {
+statistics: { correct: 0, total: 0 },
+geometry: { correct: 0, total: 0 },
+algebra: { correct: 0, total: 0 }
+}
+};
+
+studentNameInput.value = '';
+studentCourseInput.value = '';
+startTestBtn.disabled = true;
+
+studentResultsContainer.classList.add('hidden');
+studentInfoForm.classList.remove('hidden');
+testContainer.classList.add('hidden');
+}
+</script>
+</body>
+</html>
+
